@@ -36,6 +36,7 @@ pub(crate) struct Config {
     trash_location: String,
     weather_api: String,
     weather_location: String,
+    server_port: u16,
 }
 
 /// `Default` here means to check for the envvars first
@@ -45,6 +46,10 @@ impl ::std::default::Default for Config {
             trash_location: var("DATA_FETCHER_TRASH_LOCATION").unwrap_or_default(),
             weather_api: var("DATA_FETCHER_WEATHER_API_KEY").unwrap_or_default(),
             weather_location: var("DATA_FETCHER_WEATHER_LOCATION").unwrap_or_default(),
+            server_port: var("DATA_FETCHER_SERVER_PORT")
+                .unwrap_or(String::from("9999"))
+                .parse::<u16>()
+                .unwrap_or(9999),
         }
     }
 }
@@ -118,12 +123,12 @@ async fn display_board(State(config): State<Arc<Config>>) -> impl IntoResponse {
 #[tokio::main]
 async fn main() -> Result<(), Error> {
     let config: Config = confy::load("data_fetcher", Some("default"))?;
-
+    let port = config.server_port;
     let app = Router::new()
         .route("/", get(display_board))
         .with_state(Arc::new(config));
 
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:9999").await?;
+    let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{}", port)).await?;
     axum::serve(listener, app).await?;
 
     Ok(())
