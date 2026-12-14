@@ -6,7 +6,7 @@ use thiserror::Error;
 
 // RSS feed
 // http://feeds.feedblitz.com/italian-word-of-the-day
-const ITALIAN_FEED: &str = "http://feeds.feedblitz.com/italian-word-of-the-day";
+const ITALIAN_FEED: &str = "https://feeds.feedblitz.com/italian-word-of-the-day";
 
 #[derive(Debug, Default, Serialize)]
 pub(crate) struct ItalianWord {
