@@ -10,7 +10,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::get,
 };
-use jiff::{Unit, Zoned};
+use jiff::{Unit, ZonedDateTime};
 use reqwest::ClientBuilder;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
